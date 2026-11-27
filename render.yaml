@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nextgen-back
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node src/server.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MAYA_PUBLIC_KEY
+        sync: false
+      - key: MAYA_SECRET_KEY
+        sync: false
+      - key: MAYA_REDIRECT_URL_SUCCESS
+        sync: false
+      - key: MAYA_REDIRECT_URL_FAILURE
+        sync: false
+      - key: MAYA_REDIRECT_URL_CANCEL
+        sync: false
